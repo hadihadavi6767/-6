@@ -1,0 +1,21 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    environment:
+      image: ubuntu-latest
+    scripts:
+      - name: Make gradlew executable
+        script: chmod +x gradlew
+
+      - name: Clean project
+        script: ./gradlew clean
+
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+
+      - name: Build Release APK
+        script: ./gradlew assembleRelease
+
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/*.aab
